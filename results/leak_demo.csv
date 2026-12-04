@@ -1,0 +1,5 @@
+model,acc_on_training_sample,acc_on_other_479
+lr,0.78,0.7077
+rf,0.98,0.6701
+svm,0.77,0.7015
+svm_nolimit,0.77,0.7015
