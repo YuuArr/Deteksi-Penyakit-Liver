@@ -41,3 +41,21 @@ def test_cli_runs_from_other_cwd(tmp_path):
 
 def test_cli_bad_command(tmp_path):
     assert _run(["nope"], cwd=tmp_path).returncode == 2
+
+
+def test_figures_ignore_user_matplotlibrc(tmp_path):
+    """PNG bytes must not depend on a local matplotlibrc (CI diffs them)."""
+    rc = tmp_path / "rc"
+    rc.mkdir()
+    (rc / "matplotlibrc").write_text("font.family: monospace\nfigure.dpi: 50\n")
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    outs = []
+    for name, rcdir in (("a", rc), ("b", empty)):
+        env = {**os.environ, "PYTHONPATH": str(SRC), "MATPLOTLIBRC": str(rcdir)}
+        proc = subprocess.run([sys.executable, "-m", "liverml", "run", "--out", name],
+                              cwd=tmp_path, env=env, capture_output=True, text=True)
+        assert proc.returncode == 0, proc.stderr
+        outs.append(tmp_path / name)
+    for png in ("confusion_holdout.png", "feature_importance.png"):
+        assert (outs[0] / png).read_bytes() == (outs[1] / png).read_bytes(), png

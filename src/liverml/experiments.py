@@ -33,8 +33,9 @@ def _fit(model: str, svm_max_iter, X, y, seed: int):
 def _ranking(pipe, X):
     """Score for AUC: class-1 probability, or the SVM decision value.
 
-    AUC only uses the ranking, and Platt-scaled SVM probabilities are a
-    monotone map of the decision value, so both give the same AUC.
+    AUC only uses the ranking. Platt-scaled SVM probabilities are a monotone
+    map of the decision value, so the AUC is usually the same (the sigmoid can
+    be decreasing for a badly fitted SVM, which would flip it).
     """
     if hasattr(pipe, "predict_proba"):
         return pipe.predict_proba(X)[:, 1]

@@ -5,6 +5,8 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
+# Ignore any local matplotlibrc so the PNG bytes are the same on every machine.
+matplotlib.rcdefaults()
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402

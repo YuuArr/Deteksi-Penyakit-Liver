@@ -46,12 +46,13 @@ Notes on the mapping:
   only the majority class. The code keeps it, to match the paper, and also
   reports `svm_nolimit` (no iteration limit) so the effect is visible.
 - **AUC for the SVM** uses `decision_function`. Orange uses Platt-scaled
-  probabilities; these are a monotone function of the decision value, so the
-  ranking, and the AUC, are the same.
+  probabilities, a monotone function of the decision value. Usually the ranking,
+  and so the AUC, is the same. For the 100-iteration SVM the fitted sigmoid can
+  run the other way, so Orange's AUC for that model may differ from this one.
 - **Random forest seed.** Orange saved no seed; the code uses 42 everywhere so
   results are repeatable.
 
-## 3. The one deliberate fix
+## 3. The one deliberate change
 
 Orange standardizes all 579 rows before any split, so the scaler also sees the
 test rows. This repo puts the scaler inside the model pipeline, so it is fitted
