@@ -33,7 +33,6 @@ def make_model(name: str, svm_max_iter: int | None = 100, seed: int = SEED) -> P
             kernel="rbf",
             C=1.0,
             gamma="auto",
-            probability=True,
             max_iter=-1 if svm_max_iter is None else svm_max_iter,
             random_state=seed,
         )
