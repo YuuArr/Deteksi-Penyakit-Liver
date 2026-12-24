@@ -1,5 +1,7 @@
 # Deteksi Penyakit Liver — liver disease classification in Python
 
+Made by **Yudis Jalu Wicaksono** ([@YuuArr](https://github.com/YuuArr)).
+
 [![CI](https://github.com/YuuArr/Deteksi-Penyakit-Liver/actions/workflows/ci.yml/badge.svg)](https://github.com/YuuArr/Deteksi-Penyakit-Liver/actions/workflows/ci.yml)
 
 A Python re-implementation of a published student study that compared Logistic
@@ -130,9 +132,9 @@ reported". No text or figures from the paper are copied.
 
 ## Credits
 
-- Original study: the five authors above.
-- Python re-implementation by **Yudis Jalu Wicaksono**, whose part in the
-  original study was the Logistic Regression model.
+- Original study: the analysis (data preparation and all three models) was
+  done by **Yudis Jalu Wicaksono** and published with the co-authors above.
+- Python re-implementation: **Yudis Jalu Wicaksono**.
 - Dataset: ILPD, UCI Machine Learning Repository, CC BY 4.0 (see
   [`data/README.md`](data/README.md)).
 - Code: [MIT License](LICENSE).
